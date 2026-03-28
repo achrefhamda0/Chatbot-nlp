@@ -1,0 +1,175 @@
+<div style="display:flex; flex-direction:column; align-items:center; min-height:100vh; padding: 2rem 1rem;">
+
+  <!-- Header -->
+  <header style="width:100%; max-width:700px; display:flex; align-items:center; justify-content:space-between; padding: 1.5rem 0; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:32px; height:32px; border-radius:8px; background:var(--accent); display:flex; align-items:center; justify-content:center;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <span style="font-size:18px; font-weight:800; letter-spacing:-0.5px;">
+        ChatBot <span style="color:var(--accent);">NLP</span>
+      </span>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; color:var(--muted); background:var(--surface2); border:1px solid var(--border); padding:4px 12px; border-radius:20px;">
+      <span style="width:6px; height:6px; border-radius:50%; background:var(--green); display:inline-block;"></span>
+      <span>API connectée</span>
+    </div>
+  </header>
+
+  <!-- Chat window -->
+  <div style="width:100%; max-width:700px; display:flex; flex-direction:column; gap:1rem;">
+
+    <div id="chat-box" style="
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      min-height: 380px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    ">
+      <div class="msg" style="display:flex; gap:10px; align-items:flex-start;">
+        <div style="width:28px; height:28px; border-radius:8px; background:var(--accent); flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div style="background:var(--surface2); border:1px solid var(--border); border-radius:4px 12px 12px 12px; padding:10px 14px; font-size:14px; line-height:1.6; max-width:80%;">
+          Bonjour ! Je suis votre ChatBot NLP. Posez-moi une question pour tester l'API.
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div id="input-wrap" style="display:flex; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:8px 8px 8px 16px; transition: border-color 0.2s;">
+      <input
+        id="user-input"
+        type="text"
+        placeholder="Écrivez votre message..."
+        autocomplete="off"
+        style="flex:1; background:none; border:none; outline:none; color:var(--text); font-family:var(--sans); font-size:15px; padding: 4px 0;"
+      />
+      <button id="send-btn" onclick="sendMessage()" style="
+        background: var(--accent); border: none; border-radius: 10px;
+        width: 40px; height: 40px; display: flex; align-items: center;
+        justify-content: center; cursor: pointer; transition: background 0.2s, transform 0.1s; flex-shrink: 0;
+      ">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Suggestions -->
+    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <span style="font-size:12px; color:var(--muted); font-family:var(--mono);">Essayer :</span>
+      <button class="chip" onclick="suggest('bonjour')">bonjour</button>
+      <button class="chip" onclick="suggest('qui es-tu ?')">qui es-tu ?</button>
+      <button class="chip" onclick="suggest('raconte moi une blague')">une blague</button>
+      <button class="chip" onclick="suggest('au revoir')">au revoir</button>
+      <button class="chip" onclick="suggest('merci')">merci</button>
+    </div>
+
+    <!-- Debug panel -->
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1rem 1.25rem; margin-top:4px;">
+      <div style="font-family:var(--mono); font-size:11px; color:var(--muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:1px;">
+        Dernière réponse API
+      </div>
+      <pre id="debug-panel" style="font-family:var(--mono); font-size:13px; color:var(--accent2); line-height:1.8; white-space:pre-wrap; word-break:break-word;">En attente d'une requête...</pre>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const chatBox = document.getElementById('chat-box');
+  const input   = document.getElementById('user-input');
+  const debug   = document.getElementById('debug-panel');
+
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+
+  function suggest(text) {
+    input.value = text;
+    input.focus();
+    sendMessage();
+  }
+
+  function appendMsg(html, side) {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg';
+    wrap.style.cssText = 'display:flex; gap:10px; align-items:flex-start;'
+      + (side === 'user' ? 'flex-direction:row-reverse;' : '');
+    wrap.innerHTML = html;
+    chatBox.appendChild(wrap);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    return wrap;
+  }
+
+  function userBubble(text) {
+    return `<div style="background:var(--accent);border-radius:12px 4px 12px 12px;padding:10px 14px;font-size:14px;line-height:1.6;max-width:80%;color:white;">${text}</div>`;
+  }
+
+  function botBubble(text) {
+    return `
+      <div style="width:28px;height:28px;border-radius:8px;background:var(--accent);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:4px 12px 12px 12px;padding:10px 14px;font-size:14px;line-height:1.6;max-width:80%;">${text}</div>
+    `;
+  }
+
+  function typingBubble() {
+    return `
+      <div style="width:28px;height:28px;border-radius:8px;background:var(--accent);flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:4px 12px 12px 12px;padding:12px 16px;font-size:18px;letter-spacing:3px;">
+        <span class="typing-dot">.</span><span class="typing-dot">.</span><span class="typing-dot">.</span>
+      </div>
+    `;
+  }
+
+  async function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    input.value = '';
+    appendMsg(userBubble(text), 'user');
+    const typingEl = appendMsg(typingBubble(), 'bot');
+
+    try {
+      const res  = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      });
+      const data = await res.json();
+      typingEl.remove();
+
+      if (data.error) {
+        appendMsg(botBubble('Erreur : ' + data.error), 'bot');
+      } else {
+        appendMsg(botBubble(data.answer), 'bot');
+      }
+
+      // Mise à jour du debug panel avec la réponse JSON complète
+      debug.textContent = JSON.stringify(data, null, 2);
+
+    } catch (err) {
+      typingEl.remove();
+      appendMsg(botBubble('Impossible de contacter le serveur.'), 'bot');
+      debug.textContent = 'Erreur réseau : ' + err.message;
+    }
+  }
+</script>

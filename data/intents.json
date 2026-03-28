@@ -1,0 +1,105 @@
+{
+  "intents": [
+    {
+      "tag": "salutation",
+      "patterns": [
+        "bonjour", "salut", "hello", "bonsoir", "coucou","Aslema", "salam", "slt",
+        "bonjour comment vas-tu", "salut comment tu vas", "hey"
+      ],
+      "responses": [
+        "Bonjour ! Comment puis-je vous aider ?",
+        "Salut ! Que puis-je faire pour vous ?",
+        "Bonsoir ! En quoi puis-je vous être utile ?"
+      ]
+    },
+    {
+      "tag": "au_revoir",
+      "patterns": [
+        "au revoir", "bye", "à bientôt", "ciao", "bonne journée",
+        "bonne soirée", "à plus", "tchao"
+      ],
+      "responses": [
+        "Au revoir ! Bonne journée !",
+        "À bientôt !",
+        "Bonne continuation !"
+      ]
+    },
+    {
+      "tag": "aide",
+      "patterns": [
+        "aide moi", "help", "tu peux faire quoi", "tes capacités",
+        "que sais-tu faire", "comment tu fonctionne", "qui es-tu",
+        "qu est ce que tu fais"
+      ],
+      "responses": [
+        "Je suis un chatbot intelligent ! Je peux répondre à vos questions, vous saluer, et discuter avec vous.",
+        "Je peux vous aider à répondre à vos questions. Essayez de me poser une question !"
+      ]
+    },
+    {
+      "tag": "meteo",
+      "patterns": [
+        "quel temps fait-il", "météo", "il pleut", "il fait beau",
+        "température", "quel temps", "fait-il chaud", "fait-il froid"
+      ],
+      "responses": [
+        "Je ne peux pas consulter la météo en temps réel, mais je peux discuter avec vous !",
+        "Pour la météo en direct, je vous recommande météo-france.fr !"
+      ]
+    },
+    {
+      "tag": "heure",
+      "patterns": [
+        "quelle heure est-il", "il est quelle heure", "heure actuelle",
+        "dis moi l heure", "heure"
+      ],
+      "responses": [
+        "Je n'ai pas accès à l'heure en temps réel, désolé !",
+        "Je ne connais pas l'heure exacte, vérifiez votre téléphone !"
+      ]
+    },
+    {
+      "tag": "blague",
+      "patterns": [
+        "raconte moi une blague", "fais moi rire", "une blague",
+        "dis moi quelque chose de drôle", "humour"
+      ],
+      "responses": [
+        "Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon ils tomberaient dans le bateau !",
+        "Qu'est-ce qu'un canif ? Un petit fien !"
+      ]
+    },
+    {
+      "tag": "nom",
+      "patterns": [
+        "comment tu t appelles", "quel est ton nom", "tu es qui",
+        "c est quoi ton nom", "ton nom"
+      ],
+      "responses": [
+        "Je m'appelle ChatBot NLP ! Enchanté de vous rencontrer.",
+        "Mon nom est ChatBot, votre assistant intelligent !"
+      ]
+    },
+    {
+      "tag": "merci",
+      "patterns": [
+        "merci", "merci beaucoup", "c est super", "excellent", "parfait",
+        "super", "génial", "très bien", "bravo"
+      ],
+      "responses": [
+        "Avec plaisir !",
+        "De rien, c'est un plaisir de vous aider !",
+        "Je suis là pour ça !"
+      ]
+    },
+    {
+      "tag": "inconnu",
+      "patterns": [],
+      "responses": [
+        "Je n'ai pas bien compris. Pouvez-vous reformuler ?",
+        "Désolé, je ne suis pas sûr de comprendre. Essayez autrement !",
+        "Je ne connais pas encore la réponse à ça, mais j'apprends !"
+      ]
+    }
+  ]
+}
